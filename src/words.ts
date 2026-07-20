@@ -101,3 +101,7 @@ export const WORDS: WordLexeme[] = volumes.flatMap((volume) =>
 
 export const WORDS_BY_ID = new Map(WORDS.map((word) => [word.id, word]));
 
+export function wordsForVolume(grade: number, term: Term) {
+  return WORDS.filter((word) => word.grade === grade && word.term === term)
+    .sort((left, right) => left.unit - right.unit || left.lessonOrder - right.lessonOrder);
+}

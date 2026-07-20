@@ -6,7 +6,6 @@ export const WORD_CATEGORIES = [
 
 export type WordCategory = (typeof WORD_CATEGORIES)[number];
 export type Term = "上" | "下";
-export type Accent = "en-US" | "en-GB";
 export type ReviewStatus = "pending" | "reviewed";
 
 export interface WordLexeme {
@@ -23,27 +22,3 @@ export interface WordLexeme {
   publicSources: string[];
   reviewStatus: ReviewStatus;
 }
-
-export interface PlanWordProgress {
-  wordId: string;
-  position: number;
-  spellingBest: number;
-  spellingPassed: boolean;
-  readingBest: number;
-  readingPassed: boolean;
-}
-
-export interface DailyPlan {
-  id: string;
-  date: string;
-  status: "active" | "completed";
-  completedAt: string | null;
-  words: PlanWordProgress[];
-}
-
-export interface Profile {
-  id: string;
-  nickname: string;
-  accent: Accent;
-}
-

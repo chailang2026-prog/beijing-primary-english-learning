@@ -1,5 +1,3 @@
-import type { WordLexeme } from "./types";
-
 export function normalizeAnswer(value: string) {
   return value
     .normalize("NFKC")
@@ -37,32 +35,12 @@ export function spellingScore(answer: string, target: string) {
   return Math.min(99, Math.round(similarity(answer, target) * 100));
 }
 
-export function readingScore(transcript: string, target: string, confidence?: number | null) {
-  if (!normalizeAnswer(transcript)) return null;
-  if (normalizeAnswer(transcript) === normalizeAnswer(target)) {
-    if (confidence == null || !Number.isFinite(confidence) || confidence <= 0) return 95;
-    return Math.max(90, Math.min(100, 90 + Math.round(confidence * 10)));
-  }
-  return Math.min(89, Math.round(similarity(transcript, target) * 89));
-}
-
 export function beijingDate(date = new Date()) {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit",
   }).formatToParts(date);
   const value = Object.fromEntries(parts.map((part) => [part.type, part.value]));
   return `${value.year}-${value.month}-${value.day}`;
-}
-
-export function mergeWords(words: WordLexeme[]) {
-  const merged = new Map<string, WordLexeme & { occurrences: WordLexeme[] }>();
-  for (const word of words) {
-    const key = `${normalizeAnswer(word.english)}\u0000${word.chinese}`;
-    const current = merged.get(key);
-    if (current) current.occurrences.push(word);
-    else merged.set(key, { ...word, occurrences: [word] });
-  }
-  return [...merged.values()];
 }
 
 export function answerDiff(answer: string, target: string) {
