@@ -1,6 +1,6 @@
 {
   "name": "ciya-english-learning-lite",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "engines": {
     "node": ">=22.13.0"
@@ -8,8 +8,9 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
+    "start": "node server.cjs",
     "preview": "vite preview --host 0.0.0.0",
-    "test": "npm run build && node --test tests/local-learning.test.mjs",
+    "test": "npm run build && node --test tests/local-learning.test.mjs tests/server.test.mjs",
     "lint": "tsc -b"
   },
   "dependencies": {
